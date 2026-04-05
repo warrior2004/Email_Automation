@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    container_name: email-worker
+    volumes:
+      - .:/app  # Maps your local folder to the container so Excel files persist
+    env_file:
+      - .env    # Loads your email credentials
+    depends_on:
+      - ollama
+    restart: always
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-service
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    # Uncomment below if you have an NVIDIA GPU and want to use it
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:
